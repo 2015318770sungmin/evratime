@@ -215,7 +215,7 @@ body.kb .bar{padding-bottom:5px}
       <h3>초기 상태 관리</h3>
       <button class="btn" id="bSaveInit">현재 상태를 초기 상태로 저장</button>
       <p class="hint">위에서 고친 내용은 지금 화면에만 적용됩니다. 테이크마다 이 상태로 돌아가게 하려면 이 버튼을 누르세요.</p>
-      <button class="btn" id="bFactory">3씬 기본 세팅으로 되돌리기</button>
+      <button class="btn" id="bFactory">6씬 기본 세팅으로 되돌리기</button>
     </section>
   </div>
 </div>
@@ -225,11 +225,18 @@ body.kb .bar{padding-bottom:5px}
 (function(){
 'use strict';
 var DEFAULT = {
-  post:{title:'경영학과 수빈 선배 남친 있나요?', body:'제곧내', time:'11/02 13:20', likes:3, comments:1, scraps:0},
-  list:[{id:'c1', nick:'익명1', time:'11/02 13:24', text:'그 선배 새내기 때부터 여신으로 유명했음. 깝 ㄴㄴ', reply:false}]
+  post:{title:'방영과 ㅇㅈ윤 여우짓 정리.txt',
+    body:'- 방영과 학회장 ㅇㅅㅇ 3달 만나고 질린다고 차버림\n- 차자마자 바로 야구 동아리 회장 ㄱㅈㅇ으로 환승\n- 모태솔로 성돌이에게 여지 준 다음 고백거절\n- 정문 앞 메가 카피 / 빽다방 / 컴포즈 사장님들 다 꼬셔서 저가 커피 삼국지 시대를 염\n- 밥과 커피를 본인 돈으로 사먹은 적 없음',
+    time:'12/14 05:30', likes:25, comments:3, scraps:10},
+  list:[
+    {id:'c1', nick:'익명1', time:'12/14 08:49', text:'너 성돌이냐?', reply:false},
+    {id:'c2', nick:'익명2', time:'12/14 09:30', text:'만나는 남자 수준도 참..', reply:false},
+    {id:'c3', nick:'익명3', time:'12/15 10:30', text:'성돌아 악플 그만 쓰고 셤 공부 좀 해라 부모님 우신다', reply:false}
+  ]
 };
-var DEF_SET = {nickMode:'auto', nickCustom:'익명2', newReply:false};
-var K_CUR='evt_current_v1', K_INIT='evt_initial_v1', K_SET='evt_settings_v1';
+var DEF_SET = {nickMode:'auto', nickCustom:'익명4', newReply:false};
+/* 6씬용 새 저장 키: 폰에 남아 있는 3씬 저장값을 무시하고 6씬 상태로 시작 */
+var K_CUR='evt_current_s6', K_INIT='evt_initial_s6', K_SET='evt_settings_s6';
 
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
@@ -413,9 +420,9 @@ $('#bSaveInit').addEventListener('click',function(){
   INIT=clone(S); save(K_INIT,INIT); toast('초기 상태로 저장됨');
 });
 $('#bFactory').addEventListener('click',function(){
-  if(!confirm('3씬 기본 세팅으로 되돌릴까요? (저장한 초기 상태도 덮어씁니다)'))return;
+  if(!confirm('6씬 기본 세팅으로 되돌릴까요? (저장한 초기 상태도 덮어씁니다)'))return;
   INIT=clone(DEFAULT); S=clone(DEFAULT); SET=clone(DEF_SET);
-  save(K_INIT,INIT); persist(); save(K_SET,SET); fillEd(); render(); toast('3씬 기본 세팅 복원');
+  save(K_INIT,INIT); persist(); save(K_SET,SET); fillEd(); render(); toast('6씬 기본 세팅 복원');
 });
 
 var tt; function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},1400);}

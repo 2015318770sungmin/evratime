@@ -1,5 +1,5 @@
 // 선택 파일: index.html과 같은 폴더에 올리면 오프라인에서도 열립니다.
-const CACHE = 'evt-v2';
+const CACHE = 'evt-v3';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html'])).then(() => self.skipWaiting()));
 });
